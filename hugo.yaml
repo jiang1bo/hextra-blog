@@ -1,0 +1,223 @@
+# =============================================================================
+# Hextra 主题配置文件详细注释
+# =============================================================================
+
+# 基础站点配置
+# -----------------------------------------------------------------------------
+baseURL: "https://example.com/"  # 网站部署后的根URL，生产环境需要修改为实际域名
+title: "fermis"                  # 网站主标题
+languageCode: en-us
+theme: hextra
+
+# 短代码配置
+# -----------------------------------------------------------------------------
+enableInlineShortcodes: true     # 启用内联短代码支持
+
+# 功能开关配置
+# -----------------------------------------------------------------------------
+enableRobotsTXT: true            # 生成 robots.txt 文件，便于搜索引擎抓取
+enableGitInfo: false              # 启用 Git 信息，显示页面最后修改时间和作者
+# enableEmoji: false             # 表情符号支持（当前被注释，默认禁用）
+hasCJKLanguage: true             # 启用中日韩语言支持，优化中文排版和搜索
+
+# 分析服务配置（当前被注释）
+# -----------------------------------------------------------------------------
+# services:
+#   googleAnalytics:
+#     ID: G-MEASUREMENT_ID       # Google Analytics 测量ID，启用后取消注释
+
+# 输出格式配置
+# -----------------------------------------------------------------------------
+# outputs:
+#   home: [html, llms]             # 首页输出 HTML 和 LLMS（大语言模型友好格式）
+#   page: [html]                   # 普通页面只输出 HTML
+#   section: [html, rss]           # 分区页面输出 HTML 和 RSS 订阅
+
+# 多语言配置
+# -----------------------------------------------------------------------------
+defaultContentLanguage: en       # 默认内容语言为英语
+languages:
+  en:
+    languageName: English        # 英语语言名称
+    weight: 1                    # 语言权重（排序用）
+    title: Fermi's Blog               # 该语言下的网站标题
+
+# Markdown 渲染配置
+# -----------------------------------------------------------------------------
+markup:
+  highlight:
+    noClasses: false             # 使用 CSS 类进行代码高亮（而非内联样式）
+  goldmark:
+    renderer:
+      unsafe: true               # 允许在 Markdown 中使用原始 HTML
+    extensions:
+      passthrough:
+        delimiters:
+          block: [['\[', '\]'], ['$$', '$$']]    # 数学公式块分隔符
+          inline: [['\(', '\)']]                 # 行内数学公式分隔符
+        enable: true             # 启用数学公式直通渲染
+
+
+# 菜单配置
+# -----------------------------------------------------------------------------
+menu:
+  # 主导航菜单
+  main:
+    - identifier: documentation
+      name: 文档        # 文档菜单项
+      pageRef: /docs             # 指向 /docs 页面
+      weight: 1                  # 权重（排序）
+    - identifier: versions
+      name: 版本             # 版本菜单项
+      weight: 2
+    - identifier: blog
+      name: 博客                 # 博客菜单项
+      pageRef: /blog
+      weight: 3
+    - identifier: about
+      name: 关于                # 关于菜单项
+      pageRef: /about
+      weight: 4
+    - identifier: showcase
+      name: 展示             # 展示菜单项
+      pageRef: /showcase
+      weight: 5
+      params:
+        type: link               # 链接类型
+        icon: collection         # 图标名称
+    - name: 搜索               # 搜索菜单项
+      weight: 6
+      params:
+        type: search             # 特殊类型：搜索框
+    - name: GitHub               # GitHub 链接
+      weight: 7
+      url: "https://github.com/jiang1bo"
+      params:
+        icon: github             # GitHub 图标
+
+    # 版本子菜单
+    - identifier: development
+      name: Development ↗        # 开发版本（带箭头表示外部链接）
+      url: https://imfing.github.io/hextra/versions/latest/
+      parent: versions           # 父级菜单项
+      params:
+        type: link
+        icon: beaker             # 烧杯图标
+    - identifier: v0.10
+      name: v0.10 ↗
+      url: https://imfing.github.io/hextra/versions/v0.10/
+      parent: versions
+    - identifier: v0.9
+      name: v0.9 ↗
+      url: https://imfing.github.io/hextra/versions/v0.9/
+      parent: versions
+
+  # 侧边栏菜单：文档右下角侧边栏
+  sidebar:
+    - identifier: more
+      name: More更多
+      params:
+        type: separator          # 分隔符类型
+      weight: 1
+    - identifier: about
+      name: "About"
+      pageRef: "/about"
+      weight: 2
+    - identifier: hugoDocs
+      name: "Hugo Docs ↗"
+      url: "https://gohugo.io/documentation/"
+      weight: 3    
+
+# 主题参数配置
+# -----------------------------------------------------------------------------
+params:
+  # 基本描述
+  description: Modern, responsive, batteries-included Hugo theme for creating beautiful static websites.
+  
+  # 外部链接装饰（显示外部链接图标）
+  externalLinkDecoration: true
+  
+  # 导航栏配置
+  navbar:
+    displayTitle: true           # 显示网站标题
+    displayLogo: true            # 显示 Logo
+    logo:
+      path: images/logo.svg      # 默认 Logo 路径
+      dark: images/logo-dark.svg # 深色模式 Logo 路径
+      # width: 40                # Logo 宽度（像素，可选）
+      # height: 20               # Logo 高度（像素，可选）
+      # link: /                  # Logo 点击链接（可选）
+    width: wide                  # 导航栏宽度：wide（宽）| normal（正常）
+  
+  # 主题模式配置
+  theme:
+    # 默认主题模式：light（浅色）| dark（深色）| system（跟随系统）
+    default: system
+    displayToggle: true          # 显示主题切换按钮
+
+  # 页脚配置
+  footer:
+    enable: true                 # 启用页脚
+    displayCopyright: true       # 显示版权信息
+    displayPoweredBy: true       # 显示 "Powered by" 信息
+    width: normal                # 页脚宽度：normal（正常）| wide（宽）
+
+  # 内容显示配置
+  displayUpdatedDate: true       # 显示最后修改日期
+  dateFormat: "January 2, 2006" # 日期显示格式
+
+  # 搜索配置
+  search:
+    enable: true                 # 启用搜索功能
+    type: flexsearch             # 搜索类型：flexsearch（默认）| algolia
+
+    # FlexSearch 配置
+    flexsearch:
+      index: content             # 索引内容：content（全文）| summary（摘要）| heading（标题）| title（仅标题）
+      tokenize: forward          # 分词模式：forward（前向）| full（全词）| reverse（反向）| strict（严格）
+
+  # 博客配置
+  blog:
+    list:
+      displayTags: true          # 在博客列表显示标签
+      sortBy: date               # 排序字段：date（日期）| lastmod（最后修改）| publishDate（发布日期）| title（标题）| weight（权重）
+      sortOrder: desc            # 排序顺序：desc（降序）| asc（升序）
+      pagerSize: 20              # 分页大小（每页文章数）
+
+    article:
+      displayPagination: true    # 在文章页面显示上一篇/下一篇导航
+
+  # 目录配置
+  toc:
+    displayTags: true            # 在目录中显示标签
+
+  # 代码高亮配置
+  highlight:
+    copy:
+      enable: true               # 启用代码复制按钮
+      display: hover             # 显示时机：hover（悬停时）| always（始终显示）
+
+  # 页面布局配置
+  page:
+    width: normal                # 页面宽度：full（100%）| wide（90rem）| normal（80rem）
+    # tabs:
+    #   sync: true               # 标签页同步（实验性功能）
+
+  # 评论系统配置
+  comments:
+    enable: false                # 启用评论系统（当前禁用）
+    type: giscus                 # 评论类型：giscus（基于GitHub Discussions）
+
+    # Giscus 配置（需要启用评论）
+    giscus:
+      repo: imfing/hextra        # GitHub 仓库
+      repoId: R_kgDOJ9fJag       # 仓库 ID
+      category: General          # 讨论分类
+      categoryId: DIC_kwDOJ9fJas4CY7gW  # 分类 ID
+      # mapping: pathname        # 页面映射方式
+      # strict: 0                # 严格模式
+      # reactionsEnabled: 1      # 启用反应
+      # emitMetadata: 0          # 发出元数据
+      # inputPosition: top       # 评论框位置
+      # lang: en                 # 语言
+      # theme: noborder_dark     # 主题

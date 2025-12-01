@@ -1,0 +1,25 @@
+# Hextra
+
+> <no value>
+
+
+## 博客
+
+## 简介
+- [快速开始](http://localhost:1313/docs/getting-started/): 从模板快速启动imfing/hextra-starter-template
+
+### 指南
+
+#### 短代码
+
+### 高级主题
+
+
+## Root Pages
+- [关于](http://localhost:1313/about/): Hextra 是一款专为构建现代化静态网站而设计的简洁、快速且灵活的主题。它尤其适合搭建文档类网站，同时也能轻松驾驭博客、作品集等多种站点类型。
+与 Jekyll 类似，Hugo 同样是一款静态网站生 …
+- [项目展示](http://localhost:1313/showcase/): PrintNBeginner PrivacyAXIVO DocsStanford CS 40Helix DocsClever Cloud DocumentationOWASP AI …
+
+---
+Generated on 2025-12-01 04:42:31 UTC
+Site: http://localhost:1313/
